@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アメリカ50州アトラス（US 50 States Atlas）— 周辺隠しシルエットクイズ＆インタラクティブ地図図鑑</title>
+  <meta
+    name="description"
+    content="アメリカ合衆国全50州の位置・形・州都・2文字略称・愛称・地域文化を楽しく学べるインタラクティブWeb図鑑＆クイズ。周囲の州を隠して形だけで当てる「周辺隠しここは何州？クイズ」、白地図タップ、通常マップ4択、州都、トリビア検定を収録。"
+  />
+  <meta property="og:title" content="アメリカ50州アトラス（US 50 States Atlas）" />
+  <meta
+    property="og:description"
+    content="周囲の州を隠して当てる「ここは何州？」クイズから白地図タップ・州都・トリビア検定、全50州インタラクティブ地図図鑑まで完全収録。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/us-states-atlas/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;800&family=Shippori+Mincho:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="アメリカ50州アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="34" height="34" alt="" />
+        <span class="brand-text">
+          <span class="brand-title">アメリカ50州アトラス</span>
+          <span class="brand-sub">US 50 States Atlas</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="site-nav" aria-label="主要セクション">
+        <a href="#quiz" class="nav-quiz-link">50州クイズ道場</a>
+        <a href="#atlas">インタラクティブ地図</a>
+        <a href="#regions">地域＆そっくり州攻略</a>
+        <a href="#directory">50州図鑑・暗記カード</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-vc" href="#visitor-counter" title="来客数カウンターの詳細を見る">
+          <span class="vc-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span class="header-vc-label">来客数</span>
+          <span class="header-vc-num" id="header-visitor-count">---</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="メニューを開く"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">UNITED STATES GEOGRAPHY &amp; QUIZ STUDIO</p>
+          <h1 class="hero-title">形・位置・州都が身につく<br />アメリカ50州アトラス</h1>
+          <p class="hero-lead">
+            周囲の州を霧で隠して「ここは何州でしょう？」と当てる<strong>周辺隠しクイズ</strong>から、白地図タップ・通常マップ4択・州都・トリビア検定、さらに米国国勢調査局の正確な境界データで動くインタラクティブ50州地図図鑑まで1ページで学べます。
+          </p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#quiz" id="hero-start-hidden-quiz">
+              周辺隠し「ここは何州？」に挑戦 →
+            </a>
+            <a class="btn btn-secondary" href="#atlas">
+              50州インタラクティブ地図を見る
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="収録データ概要">
+            <div class="hero-metric">
+              <span class="hero-metric-num">50</span>
+              <span class="hero-metric-label">全州実測SVG地図＆図鑑</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">5種</span>
+              <span class="hero-metric-label">周辺隠し・白地図・通常クイズ</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num" id="hero-mastered-count">0 / 50</span>
+              <span class="hero-metric-label">あなたの習得済み州</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num" id="hero-best-streak">0</span>
+              <span class="hero-metric-label">最高連続正解</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Mini Hidden-State Teaser -->
+        <div class="hero-spotlight-card" aria-label="周辺隠しクイズのプレビュー">
+          <div class="hero-spotlight-head">
+            <span class="hero-spotlight-tag">PREVIEW · 周辺隠しシルエット</span>
+            <button type="button" class="hero-spotlight-cycle" id="hero-preview-next">
+              別の州を見る ↻
+            </button>
+          </div>
+          <div class="hero-spotlight-stage" id="hero-preview-stage"></div>
+          <div class="hero-spotlight-foot">
+            <p class="hero-spotlight-prompt" id="hero-preview-prompt">
+              周りの州をすべて隠しました。<strong>ここは何州でしょう？</strong>
+            </p>
+            <button type="button" class="hero-spotlight-answer" id="hero-preview-reveal">
+              答えを見る
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: 50-STATE QUIZ ARENA (5 MODES)
+         ==================================================================== -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">INTERACTIVE QUIZ ARENA</p>
+            <h2 class="section-title" id="quiz-heading">アメリカ50州クイズ道場（全5モード）</h2>
+            <p class="section-desc">
+              目玉の「周辺隠しクイズ」では、周りの州を完全に隠した状態から段階ヒント（隣接州のシルエットチラ見せ等）を駆使して挑戦できます。通常の地図4択・白地図クリック・州都・ご当地トリビア問題も完備。
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Quiz Mode Selector Tabs -->
+        <div class="quiz-mode-tabs" id="quiz-mode-tabs" role="tablist" aria-label="クイズモード選択">
+          <button type="button" class="quiz-mode-tab is-active" data-quiz-mode="hidden" role="tab" aria-selected="true" id="tab-quiz-hidden">
+            <span class="quiz-mode-badge">★ 目玉モード</span>
+            <span class="quiz-mode-name">周辺隠し「ここは何州？」</span>
+            <span class="quiz-mode-sub">周りの州を隠して出題・段階めくりヒント付</span>
+          </button>
+
+          <button type="button" class="quiz-mode-tab" data-quiz-mode="fullmap" role="tab" aria-selected="false" id="tab-quiz-fullmap">
+            <span class="quiz-mode-badge">通常マップ 4択</span>
+            <span class="quiz-mode-name">赤色ハイライト4択</span>
+            <span class="quiz-mode-sub">全米地図の赤い州を4択で当てる王道問題</span>
+          </button>
+
+          <button type="button" class="quiz-mode-tab" data-quiz-mode="blanktap" role="tab" aria-selected="false" id="tab-quiz-blanktap">
+            <span class="quiz-mode-badge">実践・白地図</span>
+            <span class="quiz-mode-name">白地図ピンポイント</span>
+            <span class="quiz-mode-sub">お題の州を白地図から直接クリックして発見</span>
+          </button>
+
+          <button type="button" class="quiz-mode-tab" data-quiz-mode="capital" role="tab" aria-selected="false" id="tab-quiz-capital">
+            <span class="quiz-mode-badge">定番・州都</span>
+            <span class="quiz-mode-name">州都マスター検定</span>
+            <span class="quiz-mode-sub">州名⇔州都の4択（州都≠最大都市に注意！）</span>
+          </button>
+
+          <button type="button" class="quiz-mode-tab" data-quiz-mode="trivia" role="tab" aria-selected="false" id="tab-quiz-trivia">
+            <span class="quiz-mode-badge">文化・略称</span>
+            <span class="quiz-mode-name">2文字コード＆トリビア</span>
+            <span class="quiz-mode-sub">郵便略称・愛称・名所から州を推理</span>
+          </button>
+        </div>
+
+        <!-- Quiz Configuration Bar -->
+        <div class="quiz-config-bar">
+          <div class="quiz-config-group">
+            <div class="config-field">
+              <label for="quiz-region-select">出題範囲</label>
+              <select id="quiz-region-select" class="config-select">
+                <option value="all">全50州</option>
+                <option value="starter">主要16州（入門）</option>
+                <option value="northeast">北東部（9州）</option>
+                <option value="midwest">中西部（12州）</option>
+                <option value="south">南部（16州）</option>
+                <option value="west">西部（13州）</option>
+                <option value="unmastered">未習得の州のみ</option>
+              </select>
+            </div>
+
+            <div class="config-field">
+              <label for="quiz-count-select">出題数</label>
+              <select id="quiz-count-select" class="config-select">
+                <option value="5">5問</option>
+                <option value="10" selected>10問</option>
+                <option value="20">20問</option>
+                <option value="50">全問制覇</option>
+              </select>
+            </div>
+
+            <!-- Hidden-mode specific style & input toggle -->
+            <div class="config-field" id="hidden-style-field">
+              <label>隠し方</label>
+              <div class="segmented-control" role="group" aria-label="周辺の隠し方">
+                <button type="button" class="segmented-btn is-active" data-hidden-style="spotlight" id="btn-style-spotlight">
+                  周辺マスク（位置あり）
+                </button>
+                <button type="button" class="segmented-btn" data-hidden-style="silhouette" id="btn-style-silhouette">
+                  シルエット単独ズーム
+                </button>
+              </div>
+            </div>
+
+            <div class="config-field" id="answer-format-field">
+              <label>解答方式</label>
+              <div class="segmented-control" role="group" aria-label="解答方式">
+                <button type="button" class="segmented-btn is-active" data-answer-format="choice" id="btn-format-choice">
+                  4択
+                </button>
+                <button type="button" class="segmented-btn" data-answer-format="input" id="btn-format-input">
+                  文字入力
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-navy btn-sm" id="quiz-restart-btn">
+            新しい問題セットを開始 ↻
+          </button>
+        </div>
+
+        <!-- Quiz Active Shell -->
+        <div class="quiz-shell" id="quiz-shell">
+          <div class="quiz-hud">
+            <div class="quiz-hud-left">
+              <span class="quiz-progress-pill" id="quiz-q-counter">Q 1 / 10</span>
+              <span class="quiz-mode-pill" id="quiz-active-mode-label">周辺隠し「ここは何州？」</span>
+            </div>
+            <div class="quiz-hud-stats">
+              <span class="hud-stat">正解 <strong id="quiz-correct-num">0</strong></span>
+              <span class="hud-stat">スコア <strong id="quiz-score-num">0</strong> pt</span>
+              <span class="hud-stat">連続 <strong id="quiz-streak-num">0</strong></span>
+            </div>
+          </div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <div class="quiz-body" id="quiz-body" aria-live="polite">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="64"
+              height="64"
+              alt="HisatorNotebook 公式アイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">地理・語学・資格の暗記ノートも、動画学習も1つのアプリに集約。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDF書き込み・広告なし動画プレイヤー・3大AI（Gemini / ChatGPT / Claude）連携を統合したオールインワン学習＆メモアプリです。
+            </p>
+            <ul class="sponsor-features">
+              <li>マインドマップ＆2〜4画面分割ワークスペース</li>
+              <li>3大AI連携＆317資格試験対策パネル</li>
+              <li>広告なし集中動画プレイヤー</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-navy"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトへ ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         SECTION 2: INTERACTIVE 50-STATE ATLAS MAP
+         ==================================================================== -->
+    <section class="section section-alt" id="atlas" aria-labelledby="atlas-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">INTERACTIVE CARTOGRAPHIC ATLAS</p>
+            <h2 class="section-title" id="atlas-heading">全50州インタラクティブ地図＆詳細インスペクター</h2>
+            <p class="section-desc">
+              気になる州をクリックすると、隣接する州のハイライト・英語発音・州都と最大都市の違い・日本の都道府県との広さ比較・形の覚え方がすぐに見られます。略称表示をオフにして自主テストにも使えます。
+            </p>
+          </div>
+        </div>
+
+        <div class="atlas-toolbar">
+          <div class="atlas-mode-pills" id="atlas-color-modes" role="group" aria-label="地図の色分けモード">
+            <button type="button" class="pill-btn is-active" data-map-mode="region">4大地域別</button>
+            <button type="button" class="pill-btn" data-map-mode="population">人口規模別</button>
+            <button type="button" class="pill-btn" data-map-mode="area">面積規模別</button>
+            <button type="button" class="pill-btn" data-map-mode="timezone">タイムゾーン別</button>
+            <button type="button" class="pill-btn" data-map-mode="mastery">習得状況別</button>
+          </div>
+
+          <div class="atlas-toggles">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="atlas-show-labels" checked />
+              2文字略称を表示
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="atlas-random-state">
+              ランダムな州を見る
+            </button>
+          </div>
+        </div>
+
+        <div class="atlas-layout">
+          <div class="atlas-map-card">
+            <div class="atlas-map-frame" id="atlas-map-frame">
+              <svg
+                id="atlas-svg"
+                class="atlas-svg"
+                viewBox="0 0 990 615"
+                role="img"
+                aria-label="アメリカ合衆国50州インタラクティブ地図"
+              ></svg>
+              <div class="map-tooltip" id="atlas-tooltip" hidden></div>
+            </div>
+            <div class="atlas-legend" id="atlas-legend" aria-label="地図の凡例"></div>
+          </div>
+
+          <aside class="inspector-card" id="atlas-inspector" aria-label="選択した州の詳細情報">
+            <!-- Populated by app.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: 4 CENSUS REGIONS & TRICKY PAIRS LAB
+         ==================================================================== -->
+    <section class="section" id="regions" aria-labelledby="regions-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">REGIONS &amp; SHAPE MASTERY LAB</p>
+            <h2 class="section-title" id="regions-heading">4大地域の整理 ＆ そっくり州の見分け攻略ラボ</h2>
+            <p class="section-desc">
+              50州を一気に丸暗記するのではなく、まず米国国勢調査局の「4大地域」でブロック分けし、さらに周辺隠しクイズで迷いやすい「形がそっくりな双子州」を並べて完全攻略しましょう。
+            </p>
+          </div>
+        </div>
+
+        <div class="regions-grid" id="regions-grid">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <div class="section-head" style="margin-bottom: 18px;">
+          <div>
+            <p class="section-eyebrow">TRICKY SILHOUETTES COMPARISON</p>
+            <h3 class="section-title" style="font-size: 1.45rem;">周辺隠しクイズで迷う！形がそっくりな6組の見分け方</h3>
+          </div>
+        </div>
+
+        <div class="pairs-grid" id="tricky-pairs-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: 50-STATE ENCYCLOPEDIA DIRECTORY & FLASHCARDS
+         ==================================================================== -->
+    <section class="section section-alt" id="directory" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">50 STATES DIRECTORY &amp; FLASHCARDS</p>
+            <h2 class="section-title" id="directory-heading">アメリカ50州コンプリート図鑑 ＆ 暗記カード</h2>
+            <p class="section-desc">
+              州名・英語名・2文字コード・州都・愛称・名所キーワードで瞬時に検索できます。暗記フラッシュカードに切り替えると、単独シルエットからテンポよく50州を反復トレーニングできます。
+            </p>
+          </div>
+
+          <div class="study-mode-switcher" role="tablist" aria-label="学習ビュー切替">
+            <button type="button" class="study-tab-btn is-active" data-study-view="cards" role="tab" aria-selected="true" id="btn-study-cards">
+              50州一覧図鑑
+            </button>
+            <button type="button" class="study-tab-btn" data-study-view="flashcards" role="tab" aria-selected="false" id="btn-study-flashcards">
+              シルエット暗記カード
+            </button>
+          </div>
+        </div>
+
+        <!-- View A: Filterable 50-State Directory -->
+        <div id="study-view-cards">
+          <div class="directory-controls">
+            <div class="search-box">
+              <label class="sr-only" for="state-search-input">州名・州都・略称・名所で検索</label>
+              <input
+                type="search"
+                id="state-search-input"
+                class="search-input"
+                placeholder="例：カリフォルニア、TX、オースティン、グランドキャニオン..."
+                autocomplete="off"
+              />
+              <button type="button" class="search-clear" id="state-search-clear" aria-label="検索をクリア" hidden>×</button>
+            </div>
+
+            <div class="atlas-mode-pills" id="dir-region-filters" role="group" aria-label="地域フィルター">
+              <button type="button" class="pill-btn is-active" data-dir-region="all">すべて (50)</button>
+              <button type="button" class="pill-btn" data-dir-region="northeast">北東部 (9)</button>
+              <button type="button" class="pill-btn" data-dir-region="midwest">中西部 (12)</button>
+              <button type="button" class="pill-btn" data-dir-region="south">南部 (16)</button>
+              <button type="button" class="pill-btn" data-dir-region="west">西部 (13)</button>
+            </div>
+
+            <div class="config-field">
+              <label for="dir-sort-select">並び替え</label>
+              <select id="dir-sort-select" class="config-select">
+                <option value="alpha">英語名順 (A→Z)</option>
+                <option value="admitted">連邦加盟順 (1→50)</option>
+                <option value="population">人口の多い順</option>
+                <option value="area">面積の広い順</option>
+                <option value="unmastered">未習得を先頭に</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="directory-result-count" style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);"></p>
+          <div class="directory-grid" id="directory-grid"></div>
+        </div>
+
+        <!-- View B: Silhouette Study Flashcards -->
+        <div id="study-view-flashcards" hidden>
+          <div class="flashcard-wrap">
+            <div class="flashcard-controls-top">
+              <div class="config-field">
+                <label for="fc-region-select">カード範囲</label>
+                <select id="fc-region-select" class="config-select">
+                  <option value="all">全50州</option>
+                  <option value="unmastered">未習得のみ</option>
+                  <option value="northeast">北東部</option>
+                  <option value="midwest">中西部</option>
+                  <option value="south">南部</option>
+                  <option value="west">西部</option>
+                </select>
+              </div>
+              <span style="font-family: var(--font-mono); font-size: 0.86rem; font-weight: 700;" id="fc-counter">1 / 50</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="fc-shuffle-btn">シャッフル ↻</button>
+            </div>
+
+            <div class="flashcard-stage" id="fc-stage" tabindex="0" role="button" aria-label="カードをめくる">
+              <!-- Populated by app.js -->
+            </div>
+
+            <div class="flashcard-nav-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="fc-prev-btn">← 前の州</button>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="fc-flip-btn">答えをめくる</button>
+                <button type="button" class="btn btn-navy btn-sm" id="fc-master-btn">覚えた！ ✓</button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="fc-next-btn">次の州 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: HisatorNotebook Compact Footer Ad (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="54"
+              height="54"
+              alt="HisatorNotebook 公式アイコン"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">LEARNING &amp; RESEARCH WORKSPACE</p>
+            <h2 class="sponsor-title" style="font-size: 1.05rem;">覚えたアメリカ50州や海外旅行プランを、自分だけのマップノートにまとめよう。</h2>
+            <p class="sponsor-desc" style="margin-bottom: 0;">
+              <strong>HisatorNotebook</strong>（Windows / Android）なら、地図・ノート・PDF・動画・3大AI検索を1つの画面で自在に整理できます。
+            </p>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary btn-sm"
+              id="ad-bottom-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              hisator-notebook.com へ ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER & LIVE VISITOR COUNTER PANEL
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-brand-title">アメリカ50州アトラス（US 50 States Atlas）</h2>
+          <p class="footer-desc">
+            アメリカ合衆国全50州の形・位置・州都・地域文化を直感的に習得できるオープン学習サイト。周囲の州を隠すシルエット＆マスク問題から白地図・州都・トリビア検定まで、ビルド不要の純粋な HTML / CSS / JavaScript で構成し GitHub Pages で公開しています。
+          </p>
+          <p class="footer-sources">
+            地図境界データ：U.S. Census Bureau Cartographic Boundary Files（us-atlas Albers USA 1:10m）／ 人口・面積統計：U.S. Census Bureau 推計値
+          </p>
+        </div>
+
+        <!-- Live Visitor Counter Panel -->
+        <section class="vc-panel" id="visitor-counter" aria-label="来客数カウンター">
+          <div class="vc-panel-head">
+            <h3 class="vc-panel-title">来客数カウンター</h3>
+            <span class="vc-status">
+              <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計データを読み込み中...</span>
+            </span>
+          </div>
+          <div class="vc-metrics">
+            <div class="vc-metric">
+              <span class="vc-metric-label">累計来客数</span>
+              <span class="vc-metric-val" id="footer-visitor-count">---</span>
+            </div>
+            <div class="vc-metric">
+              <span class="vc-metric-label">本日の来客数 (JST)</span>
+              <span class="vc-metric-val" id="today-visitor-count">---</span>
+            </div>
+            <div class="vc-metric">
+              <span class="vc-metric-label">あなたの訪問回数</span>
+              <span class="vc-metric-val" id="personal-visit-count">1</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 アメリカ50州アトラス（US 50 States Atlas）</span>
+        <span>
+          PR：<a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook（hisator-notebook.com）</a>
+          ・
+          <a href="https://github.com/PG-Darksan/us-states-atlas" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       STATE DETAIL MODAL
+       ====================================================================== -->
+  <div
+    class="modal-backdrop"
+    id="state-modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-label="州の詳細情報"
+    hidden
+  >
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="state-modal-close" aria-label="閉じる">×</button>
+      <div id="state-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (deferred in dependency order) -->
+  <script src="./data-map.js" defer></script>
+  <script src="./data-states.js" defer></script>
+  <script src="./counter.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
