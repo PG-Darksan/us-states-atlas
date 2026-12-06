@@ -2,7 +2,7 @@
 
 アメリカ合衆国全50州の形・位置・州都・2文字略称・愛称・地域文化をインタラクティブに学べるWeb学習サイト＆クイズ道場です。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/us-states-atlas/
+- **公開URL（GitHub Pages）**: https://us-states-atlas.hisator-notebook.com/
 
 ## 主な機能
 
