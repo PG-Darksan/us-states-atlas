@@ -638,7 +638,7 @@
       hintLogs.push(
         isIsland
           ? `<div class="hint-item"><strong>ヒント2（周辺公開）：</strong>本土48州と陸続きではない飛び地（極北または太平洋の島々）！全米枠での位置を表示しました。</div>`
-          : `<div class="hint-item"><strong>ヒント2（隣接州チラ見せ）：</strong>直接国境を接する ${n1.length}州 のシルエットをめくりました！</div>`
+          : `<div class="hint-item"><strong>ヒント2（隣接州チラ見せ）：</strong>直接州境を接する ${n1.length}州 のシルエットをめくりました！</div>`
       );
     }
     if (quiz.hintLevel >= 3) {
