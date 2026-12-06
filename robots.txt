@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://us-states-atlas.hisator-notebook.com/sitemap.xml
